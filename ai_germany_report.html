@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>企业AI转型全景报告</title>
+<style>
+:root{--bg:#faf9f7;--bg2:#f3f1ec;--bg3:#eceae3;--surface:#fff;--border:rgba(0,0,0,0.09);--border2:rgba(0,0,0,0.055);--text:#1a1a18;--text2:#4a4a46;--text3:#8a8a84;--teal:#0F6E56;--teal-bg:#E1F5EE;--teal-mid:#1D9E75;--blue:#185FA5;--blue-bg:#E6F1FB;--blue-mid:#378ADD;--amber:#854F0B;--amber-bg:#FAEEDA;--amber-mid:#BA7517;--red:#A32D2D;--red-bg:#FCEBEB;--red-mid:#E24B4A;--purple:#3C3489;--purple-bg:#EEEDFE;--purple-mid:#7F77DD;--gray:#444441;--gray-bg:#F1EFE8;--gray-mid:#888780;--coral:#993C1D;--coral-bg:#FAECE7;--coral-mid:#D85A30;--r:8px;--r2:12px}
+@media(prefers-color-scheme:dark){:root{--bg:#15140e;--bg2:#1d1c16;--bg3:#242318;--surface:#1d1c16;--border:rgba(255,255,255,0.09);--border2:rgba(255,255,255,0.055);--text:#e5e2d4;--text2:#aeac9d;--text3:#6e6c60;--teal-bg:#04342C;--teal:#5DCAA5;--blue-bg:#042C53;--blue:#85B7EB;--amber-bg:#412402;--amber:#FAC775;--red-bg:#501313;--red:#F09595;--purple-bg:#26215C;--purple:#AFA9EC;--gray-bg:#2C2C2A;--gray:#B4B2A9;--coral-bg:#4A1B0C;--coral:#F0997B}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,'Helvetica Neue',Arial,sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.7}
+.shell{max-width:860px;margin:0 auto;padding:0 20px 60px}
+.cover{padding:48px 0 36px;border-bottom:.5px solid var(--border);margin-bottom:32px}
+.cover-tag{font-size:11px;font-weight:500;color:var(--text3);letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
+.cover-title{font-size:28px;font-weight:600;line-height:1.3;margin-bottom:10px}
+.cover-sub{font-size:13px;color:var(--text2);max-width:580px;line-height:1.6}
+.cover-meta{display:flex;gap:20px;flex-wrap:wrap;margin-top:22px}
+.cover-meta-item{font-size:11px;color:var(--text3)}
+.cover-meta-item strong{color:var(--text2);font-weight:500}
+.nav{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:30px}
+.nb{font-size:12px;padding:5px 12px;border-radius:20px;border:.5px solid var(--border);background:var(--surface);color:var(--text2);cursor:pointer;transition:all .15s}
+.nb:hover,.nb.active{background:var(--text);color:var(--bg);border-color:var(--text)}
+.sec{display:none}.sec.active{display:block}
+.sh{margin-bottom:22px}
+.sn{font-size:11px;color:var(--text3);font-weight:500;letter-spacing:.06em;text-transform:uppercase;margin-bottom:5px}
+.st{font-size:20px;font-weight:600;line-height:1.3;margin-bottom:7px}
+.sd{font-size:13px;color:var(--text2);max-width:600px;line-height:1.6}
+.div{height:.5px;background:var(--border);margin:26px 0}
+.ml{font-size:10px;font-weight:600;color:var(--text3);letter-spacing:.08em;text-transform:uppercase;margin-bottom:11px}
+.card{background:var(--surface);border:.5px solid var(--border);border-radius:var(--r2);padding:15px 18px}
+.card+.card{margin-top:9px}
+.ct{font-size:13px;font-weight:500;color:var(--text);margin-bottom:4px}
+.cb{font-size:12px;color:var(--text2);line-height:1.6}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:600px){.g2,.g3,.g4{grid-template-columns:1fr 1fr}}
+.met{background:var(--bg2);border-radius:var(--r);padding:14px 16px}
+.mv{font-size:24px;font-weight:600;line-height:1;margin-bottom:4px}
+.ml2{font-size:11px;color:var(--text3);line-height:1.4}
+.ms{font-size:10px;color:var(--text3);margin-top:3px;opacity:.75}
+.br{display:flex;align-items:center;gap:10px;margin-bottom:7px}
+.bn{font-size:11px;color:var(--text2);width:125px;flex-shrink:0;text-align:right}
+.bt{flex:1;height:6px;background:var(--bg3);border-radius:3px;overflow:hidden}
+.bf{height:100%;border-radius:3px}
+.bv{font-size:11px;color:var(--text3);width:36px;flex-shrink:0}
+.pill{display:inline-block;font-size:10px;font-weight:500;padding:2px 7px;border-radius:20px;margin:2px 2px 2px 0}
+.pt{background:var(--teal-bg);color:var(--teal)}
+.pb{background:var(--blue-bg);color:var(--blue)}
+.pa{background:var(--amber-bg);color:var(--amber)}
+.pr{background:var(--red-bg);color:var(--red)}
+.pg{background:var(--gray-bg);color:var(--gray)}
+.pp{background:var(--purple-bg);color:var(--purple)}
+.pc{background:var(--coral-bg);color:var(--coral)}
+.tier{display:grid;grid-template-columns:86px 1fr;margin-bottom:6px;border-radius:var(--r);overflow:hidden;border:.5px solid var(--border2)}
+.tt{display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;padding:10px 5px;text-align:center;line-height:1.3}
+.tb{padding:10px 13px;background:var(--surface)}
+.th2{font-size:12px;font-weight:500;color:var(--text);margin-bottom:5px}
+.tp{display:flex;flex-wrap:wrap;gap:4px}
+.ctable{width:100%;border-collapse:collapse;font-size:12px}
+.ctable th{background:var(--bg2);padding:8px 11px;text-align:left;font-size:10px;font-weight:600;color:var(--text3);letter-spacing:.06em;text-transform:uppercase;border-bottom:.5px solid var(--border)}
+.ctable td{padding:8px 11px;border-bottom:.5px solid var(--border2);color:var(--text2);vertical-align:top}
+.ctable tr:last-child td{border-bottom:none}
+.ctable td:first-child{color:var(--text);font-weight:500}
+.fi{display:flex;gap:12px;padding:12px 0;border-bottom:.5px solid var(--border2)}
+.fi:last-child{border-bottom:none}
+.fn{font-size:20px;font-weight:700;color:var(--border);flex-shrink:0;width:26px;line-height:1;margin-top:3px}
+.fc{flex:1}
+.ft{font-size:13px;font-weight:500;color:var(--text);margin-bottom:3px}
+.fb{font-size:12px;color:var(--text2);line-height:1.6}
+.si{display:flex;gap:11px;align-items:flex-start;padding:11px 13px;background:var(--teal-bg);border-radius:var(--r);margin-bottom:7px}
+.si-ic{font-size:15px;flex-shrink:0;color:var(--teal);font-weight:700}
+.si-t{font-size:12px;font-weight:600;color:var(--teal);margin-bottom:2px}
+.si-b{font-size:11px;color:var(--text2);line-height:1.5}
+.case{background:var(--surface);border:.5px solid var(--border);border-radius:var(--r2);padding:15px 18px;margin-bottom:9px}
+.cc{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.clog{width:30px;height:30px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0}
+.cn{font-size:13px;font-weight:600;color:var(--text)}
+.cd{font-size:11px;color:var(--text3)}
+.cbody{font-size:12px;color:var(--text2);line-height:1.6;margin-bottom:9px}
+.cr{display:flex;gap:7px;flex-wrap:wrap}
+.ck{background:var(--bg2);border-radius:6px;padding:5px 9px;font-size:11px;color:var(--text)}
+.ck strong{font-weight:600;display:block;font-size:13px;color:var(--teal)}
+.trend{background:var(--surface);border:.5px solid var(--border);border-left:3px solid;border-radius:var(--r);padding:13px 15px;margin-bottom:8px}
+.trend-t{font-size:13px;font-weight:600;color:var(--text);margin-bottom:4px}
+.trend-b{font-size:12px;color:var(--text2);line-height:1.6}
+.trend-tag{font-size:10px;margin-top:6px}
+.quote{background:var(--bg2);border-left:3px solid var(--border);border-radius:0 var(--r) var(--r) 0;padding:11px 15px;margin:15px 0;font-size:12px;color:var(--text2);font-style:italic;line-height:1.7}
+.qs{font-style:normal;font-size:10px;color:var(--text3);margin-top:5px}
+.hl{background:var(--blue-bg);border-radius:var(--r);padding:13px 17px;margin:15px 0}
+.hl-t{font-size:13px;font-weight:600;color:var(--blue);margin-bottom:4px}
+.hl-b{font-size:12px;color:var(--text2);line-height:1.6}
+.src-item{display:flex;gap:10px;padding:6px 0;border-bottom:.5px solid var(--border2);font-size:11px;color:var(--text3)}
+.src-item:last-child{border-bottom:none}
+.src-item strong{color:var(--text2);font-weight:500}
+.stars{color:var(--amber-mid)}
+.reg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px}
+.reg-c{background:var(--surface);border:.5px solid var(--border);border-radius:var(--r);padding:11px}
+.reg-n{font-size:11px;font-weight:600;color:var(--text);margin-bottom:6px}
+.reg-s{font-size:11px;color:var(--text2);padding:2px 0}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<div class="cover">
+  <div class="cover-tag">研究报告 · 数据截止 2026年Q1</div>
+  <div class="cover-title">企业AI转型全景<br>全球视角 × 德国落地</div>
+  <div class="cover-sub">整合McKinsey、BCG、Bundesbank BOP-F、Deloitte、Bitkom、Stanford HAI等核心数据源，覆盖采用规模、项目地图、成败归因与下一阶段趋势。德国为主要焦点，全球作为对照系。</div>
+  <div class="cover-meta">
+    <div class="cover-meta-item"><strong>主要焦点</strong> 德国企业AI adoption</div>
+    <div class="cover-meta-item"><strong>参照系</strong> 全球 / 欧洲</div>
+    <div class="cover-meta-item"><strong>核心来源</strong> McKinsey · BCG · Bundesbank · Deloitte · Bitkom · Stanford HAI</div>
+  </div>
+</div>
+
+<nav class="nav">
+  <button class="nb active" onclick="show('s1',this)">① 全球格局</button>
+  <button class="nb" onclick="show('s2',this)">② 德国图景</button>
+  <button class="nb" onclick="show('s3',this)">③ 项目地图 + 案例</button>
+  <button class="nb" onclick="show('s4',this)">④ 成败归因</button>
+  <button class="nb" onclick="show('s5',this)">⑤ 当前情绪</button>
+  <button class="nb" onclick="show('s6',this)">⑥ 下一阶段</button>
+  <button class="nb" onclick="show('s7',this)">⑦ 数据来源</button>
+</nav>
+
+<!-- S1 全球格局 -->
+<div id="s1" class="sec active">
+  <div class="sh">
+    <div class="sn">模块一</div>
+    <div class="st">全球企业AI格局</div>
+    <div class="sd">核心矛盾：adoption已接近普及，但价值创造极度稀缺且高度集中。采用率和价值率之间存在巨大断层。</div>
+  </div>
+
+  <div class="ml">关键量化指标</div>
+  <div class="g4" style="margin-bottom:22px">
+    <div class="met"><div class="mv">88%</div><div class="ml2">企业在至少一个业务功能中使用AI</div><div class="ms">McKinsey Nov 2025</div></div>
+    <div class="met"><div class="mv">72%</div><div class="ml2">使用GenAI（2024年仅33%）</div><div class="ms">McKinsey Nov 2025</div></div>
+    <div class="met"><div class="mv">5%</div><div class="ml2">"AI高绩效者"：EBIT归因AI超5%</div><div class="ms">BCG Sep 2025</div></div>
+    <div class="met"><div class="mv">60%</div><div class="ml2">有投入，没有产生可见物质价值</div><div class="ms">BCG Sep 2025</div></div>
+  </div>
+
+  <div class="hl">
+    <div class="hl-t">核心断层：采用率 vs 价值率</div>
+    <div class="hl-b">McKinsey看到88%"在用AI"，BCG看到60%"没有创造价值"——两个数字都是真的。差距来自：大多数企业把AI叠加在旧流程上，而不是重新设计流程。<strong>只有21%的GenAI使用者做到了根本性工作流重设计</strong>，而这恰恰是与EBIT影响相关性最高的单一变量。（McKinsey 2025年3月报告）</div>
+  </div>
+
+  <div class="div"></div>
+  <div class="ml">价值分层：三类企业的现实</div>
+
+  <div class="tier" style="margin-bottom:7px">
+    <div class="tt" style="background:var(--teal-bg);color:var(--teal)">Future-built<br>5%</div>
+    <div class="tb">
+      <div class="th2">系统性创造价值，正在拉开差距</div>
+      <div style="font-size:11px;color:var(--text2)">AI预算是落后者2倍以上。相比落后者：1.7x营收增长，3.6x三年TSR，1.6x EBIT利润率（BCG）。将AI视为"中枢神经系统"而非工具，工作流围绕AI重设计。AI Agent使用率是普通规模化企业的近3倍。</div>
+    </div>
+  </div>
+  <div class="tier" style="margin-bottom:7px">
+    <div class="tt" style="background:var(--blue-bg);color:var(--blue)">规模化中<br>35%</div>
+    <div class="tb">
+      <div class="th2">开始产生价值，但仍局限于部分功能</div>
+      <div style="font-size:11px;color:var(--text2)">在1-2个业务功能中规模化部署；看到效率收益但尚未影响全公司EBIT；正在建立数据基础和治理框架；已有人工介入机制设计。</div>
+    </div>
+  </div>
+  <div class="tier">
+    <div class="tt" style="background:var(--gray-bg);color:var(--gray)">落后群体<br>60%</div>
+    <div class="tb">
+      <div class="th2">有投入，有试验，无实质价值</div>
+      <div style="font-size:11px;color:var(--text2)">停留在POC/Pilot阶段；工具部署了但流程未变；数据质量不足以支撑规模化；多数项目被放弃或无法测量ROI。管理层和一线员工之间存在巨大的使用鸿沟。</div>
+    </div>
+  </div>
+
+  <div class="div"></div>
+  <div class="ml">区域对比（AI成熟度 · BCG 2025）</div>
+  <div class="reg">
+    <div class="reg-c" style="border-top:3px solid var(--blue-mid)">
+      <div class="reg-n">北美</div>
+      <div class="reg-s">Agent实验/部署：<strong>51%</strong></div>
+      <div class="reg-s">AI预算占IT比：<strong>4.4%</strong></div>
+      <div class="reg-s" style="color:var(--text3);font-size:10px;margin-top:4px">监管宽松，速度最快，规模最大</div>
+    </div>
+    <div class="reg-c" style="border-top:3px solid var(--teal-mid)">
+      <div class="reg-n">亚太</div>
+      <div class="reg-s">Agent实验/部署：<strong>45%</strong></div>
+      <div class="reg-s">AI预算占IT比：<strong>5.2%（最高）</strong></div>
+      <div class="reg-s" style="color:var(--text3);font-size:10px;margin-top:4px">政府主导+本土模型驱动，增速最快</div>
+    </div>
+    <div class="reg-c" style="border-top:3px solid var(--amber-mid)">
+      <div class="reg-n">欧洲（含德国）</div>
+      <div class="reg-s">Agent实验/部署：<strong>41%</strong></div>
+      <div class="reg-s">AI预算占IT比：<strong>4.6%</strong></div>
+      <div class="reg-s" style="color:var(--text3);font-size:10px;margin-top:4px">整体稍落后，监管合规压力最高</div>
+    </div>
+  </div>
+
+  <div class="div"></div>
+  <div class="ml">BCG 10-20-70框架：AI价值来自哪里</div>
+  <div class="card">
+    <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:10px">
+      <div style="text-align:center;padding:12px 14px;background:var(--gray-bg);border-radius:var(--r);flex:1;min-width:70px">
+        <div style="font-size:20px;font-weight:700;color:var(--text)">10%</div>
+        <div style="font-size:10px;color:var(--text3)">算法与模型</div>
+      </div>
+      <div style="text-align:center;padding:12px 14px;background:var(--blue-bg);border-radius:var(--r);flex:1;min-width:70px">
+        <div style="font-size:20px;font-weight:700;color:var(--blue)">20%</div>
+        <div style="font-size:10px;color:var(--text3)">技术与基础设施</div>
+      </div>
+      <div style="text-align:center;padding:12px 14px;background:var(--teal-bg);border-radius:var(--r);flex:2;min-width:110px">
+        <div style="font-size:24px;font-weight:700;color:var(--teal)">70%</div>
+        <div style="font-size:10px;color:var(--text3)">人、流程与组织变革</div>
+      </div>
+    </div>
+    <div class="cb">AI价值的绝大部分来自组织侧，而非技术侧。这解释了为什么技术上完全可行的项目在组织中大量失败。（来源：BCG Sep 2025）</div>
+  </div>
+</div>
+
+<!-- S2 德国图景 -->
+<div id="s2" class="sec">
+  <div class="sh">
+    <div class="sn">模块二</div>
+    <div class="st">德国AI图景</div>
+    <div class="sd">德国不是一个AI经济体，是三个并行的：大型企业、Mittelstand（中型制造业）、数字原生初创——三者节奏、障碍和机会完全不同。德国高于EU平均水平，但落后于美国速度，受四重结构性摩擦约束。</div>
+  </div>
+
+  <div class="ml">采用规模（多口径数据对比）</div>
+  <div class="g4" style="margin-bottom:18px">
+    <div class="met"><div class="mv">~41%</div><div class="ml2">企业已使用AI（综合口径）</div><div class="ms">IFO/Bitkom/IW综合 2025</div></div>
+    <div class="met"><div class="mv">44%</div><div class="ml2">使用或计划使用GenAI（2024：26%）</div><div class="ms">Bundesbank BOP-F Q2 2025</div></div>
+    <div class="met"><div class="mv">56%</div><div class="ml2">预计2026年GenAI覆盖率</div><div class="ms">Bundesbank BOP-F</div></div>
+    <div class="met"><div class="mv">48%</div><div class="ml2">AI项目能撑过试点阶段</div><div class="ms">S&P Global 2025</div></div>
+  </div>
+
+  <div class="ml">行业采用率（德国）</div>
+  <div style="margin-bottom:18px">
+    <div class="br"><div class="bn">IT服务</div><div class="bt"><div class="bf" style="width:42%;background:var(--blue-mid)"></div></div><div class="bv">42%</div></div>
+    <div class="br"><div class="bn">法律/会计</div><div class="bt"><div class="bf" style="width:36%;background:var(--blue-mid)"></div></div><div class="bv">36%</div></div>
+    <div class="br"><div class="bn">研发机构</div><div class="bt"><div class="bf" style="width:36%;background:var(--blue-mid)"></div></div><div class="bv">36%</div></div>
+    <div class="br"><div class="bn">银行/金融</div><div class="bt"><div class="bf" style="width:34%;background:var(--blue-mid)"></div></div><div class="bv">34%</div></div>
+    <div class="br"><div class="bn">管理咨询</div><div class="bt"><div class="bf" style="width:27%;background:var(--gray-mid)"></div></div><div class="bv">27%</div></div>
+    <div class="br"><div class="bn">制造业</div><div class="bt"><div class="bf" style="width:17%;background:var(--amber-mid)"></div></div><div class="bv">17%</div></div>
+    <div class="br"><div class="bn">建筑业</div><div class="bt"><div class="bf" style="width:9%;background:var(--red-mid)"></div></div><div class="bv">~9%</div></div>
+    <div style="font-size:10px;color:var(--text3);margin-top:5px">来源：ZEW 2024 / Bitkom 2025</div>
+  </div>
+
+  <div class="div"></div>
+  <div class="ml">三类企业的现实节奏</div>
+  <div class="g2" style="margin-bottom:18px">
+    <div>
+      <div class="card" style="margin-bottom:8px;border-top:3px solid var(--blue-mid)">
+        <div class="ct">大型企业（DAX/MDAX）</div>
+        <div class="cb">有预算、合规团队和数据平台；在做真实部署。但内部政治流程慢，Betriebsrat协商周期长，合规边界谨慎。82%计划增加AI预算，51%计划增幅超40%。</div>
+      </div>
+      <div class="card" style="border-top:3px solid var(--amber-mid)">
+        <div class="ct">Mittelstand（中型制造业）</div>
+        <div class="cb">动力真实，资源受限。AI投入仅占销售额0.35%（市场均值0.5%）。40%的制造企业找不到AI资质人员。最常见状态："我们在试……有用……但先别叫它战略。"</div>
+      </div>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:8px;border-top:3px solid var(--teal-mid)">
+        <div class="ct">数字原生 / 初创</div>
+        <div class="cb">速度最快，合规压力相对低。Berlin已有283家AI初创，2025年全德935家（同比+36%）。慕尼黑2022-2024年吸引12亿欧元AI领域风险投资。</div>
+      </div>
+      <div class="card" style="background:var(--bg2)">
+        <div class="ct" style="font-size:12px">观念层 vs 行动层的分裂</div>
+        <div class="cb">意愿极强（82%计划增加预算），但执行远落后于意图。策略文件比治理框架多，大量企业"有战略，无体系"。<br><br>代际分裂：43%的18-29岁德国人每天使用GenAI，65岁以上仅8%。年轻员工自发用Shadow AI，管理层在讨论治理。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="div"></div>
+  <div class="ml">德国独有的四重结构性摩擦</div>
+  <div class="g2">
+    <div class="card">
+      <div class="ct">① GDPR × EU AI Act</div>
+      <div class="cb">82%企业将法律不确定性列为最大挑战；73%提数据保护。52%德国管理者表示"主动被监管限制"——高于任何其他被调查国家。EU AI Act 2024年生效，高风险系统合规要求分阶段落地，边界尚未完全清晰。</div>
+    </div>
+    <div class="card">
+      <div class="ct">② Betriebsrat（工会委员会）</div>
+      <div class="cb">§87 BetrVG赋予工会对AI监控类系统的共决权；§95对AI辅助人员选拔有协商要求。2021年《Betriebsrätemodernisierungsgesetz》进一步强化。任何涉及员工行为的AI系统需先工会协商——这往往是项目时间表上被严重低估的变量。</div>
+    </div>
+    <div class="card">
+      <div class="ct">③ SAP生态锁定</div>
+      <div class="cb">德国大量企业核心系统跑在SAP上（ERP、财务、HR）。AI项目必须与SAP生态兼容或通过SAP BTP集成。既是障碍（限制工具选择），也是机会（SAP 2025年已嵌入200+个AI用例）。</div>
+    </div>
+    <div class="card">
+      <div class="ct">④ Mittelstand定制化压力</div>
+      <div class="cb">中型企业往往有高度定制化的生产和供应链流程，通用AI解决方案难以直接套用。同时缺乏内部AI工程能力，导致"有钱买工具，没人落地"的困境。</div>
+    </div>
+  </div>
+
+  <div class="quote">"在Betriebsrat会议和季度预算评审之间，德国企业正在悄悄发生一场转变——不是那种在柏林大会上赢掌声的AI转型战略PPT，而是某个客服主管悄悄上线了工单分类，营销团队用语言模型写初稿……很多Mittelstand的状态是：我们在用……有用……但请先别叫它战略。"<div class="qs">— Featherflow Germany AI Adoption Report, Jan 2026</div></div>
+</div>
+
+<!-- S3 项目地图+案例 -->
+<div id="s3" class="sec">
+  <div class="sh">
+    <div class="sn">模块三</div>
+    <div class="st">AI项目地图：都在做什么</div>
+    <div class="sd">按成熟度×功能域划分。成熟度决定了"现在能做什么"，功能域决定了"在哪里做"。两者叠加才能判断项目的风险与机会。</div>
+  </div>
+
+  <div class="ml">成熟度分层 × 典型项目类型</div>
+  <div class="tier" style="margin-bottom:7px">
+    <div class="tt" style="background:var(--teal-bg);color:var(--teal)">已规模化<br>生产级</div>
+    <div class="tb">
+      <div class="th2">这些项目已在大量企业跑通，ROI可测量，可复制</div>
+      <div class="tp">
+        <span class="pill pt">代码辅助（Copilot类）</span><span class="pill pt">客服工单分类/自动回复</span><span class="pill pt">文档摘要与生成</span><span class="pill pt">发票/合同自动化处理</span><span class="pill pt">欺诈检测（金融）</span><span class="pill pt">预测性维护（工业）</span><span class="pill pt">质检/视觉缺陷识别</span><span class="pill pt">内容营销生成</span>
+      </div>
+    </div>
+  </div>
+  <div class="tier" style="margin-bottom:7px">
+    <div class="tt" style="background:var(--blue-bg);color:var(--blue)">规模化中<br>跨部门扩展</div>
+    <div class="tb">
+      <div class="th2">已有成功案例，部分企业在扩展，整体尚未标准化</div>
+      <div class="tp">
+        <span class="pill pb">销售辅助/CRM智能化</span><span class="pill pb">供应链需求预测</span><span class="pill pb">内部知识库/企业搜索</span><span class="pill pb">HR简历筛选与人才匹配</span><span class="pill pb">财务异常检测与报告</span><span class="pill pb">法律合规文本审查</span><span class="pill pb">研发文献分析</span><span class="pill pb">数字孪生+AI优化</span>
+      </div>
+    </div>
+  </div>
+  <div class="tier" style="margin-bottom:7px">
+    <div class="tt" style="background:var(--amber-bg);color:var(--amber)">大量试验中<br>POC阶段</div>
+    <div class="tb">
+      <div class="th2">大量企业在做POC，但多数无法越过pilot-to-production壁垒</div>
+      <div class="tp">
+        <span class="pill pa">AI Agent工作流自动化</span><span class="pill pa">会议记录→任务追踪</span><span class="pill pa">多模态产品质控</span><span class="pill pa">个性化学习/培训系统</span><span class="pill pa">端到端招聘自动化</span><span class="pill pa">战略分析/竞品监控</span><span class="pill pa">AI辅助定价与报价</span><span class="pill pa">跨系统数据融合洞察</span>
+      </div>
+    </div>
+  </div>
+  <div class="tier">
+    <div class="tt" style="background:var(--gray-bg);color:var(--gray)">早期探索<br>高风险</div>
+    <div class="tb">
+      <div class="th2">方向明确但执行不成熟，或监管限制显著，成功案例稀少</div>
+      <div class="tp">
+        <span class="pill pg">完全自主AI Agent决策</span><span class="pill pg">AI辅助临床诊断</span><span class="pill pg">AI合规裁决（HR/法律）</span><span class="pill pg">实时语音AI客服（无人工）</span><span class="pill pg">供应链自主谈判Agent</span><span class="pill pg">AI自动生成并提交监管报告</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="div"></div>
+  <div class="ml">功能域支出分布（全球 2025 · Menlo Ventures）</div>
+  <div class="g2" style="margin-bottom:18px">
+    <div>
+      <div class="br"><div class="bn">代码辅助</div><div class="bt"><div class="bf" style="width:55%;background:var(--teal-mid)"></div></div><div class="bv">55%</div></div>
+      <div class="br"><div class="bn">IT运维</div><div class="bt"><div class="bf" style="width:10%;background:var(--blue-mid)"></div></div><div class="bv">10%</div></div>
+      <div class="br"><div class="bn">营销内容</div><div class="bt"><div class="bf" style="width:9%;background:var(--blue-mid)"></div></div><div class="bv">9%</div></div>
+      <div class="br"><div class="bn">客户成功</div><div class="bt"><div class="bf" style="width:9%;background:var(--blue-mid)"></div></div><div class="bv">9%</div></div>
+      <div class="br"><div class="bn">设计</div><div class="bt"><div class="bf" style="width:7%;background:var(--gray-mid)"></div></div><div class="bv">7%</div></div>
+      <div class="br"><div class="bn">HR</div><div class="bt"><div class="bf" style="width:5%;background:var(--gray-mid)"></div></div><div class="bv">5%</div></div>
+      <div style="font-size:10px;color:var(--text3);margin-top:5px">部门AI支出占比（代码是第一大AI killer use case）</div>
+    </div>
+    <div>
+      <div class="br"><div class="bn" style="width:100px">IT运维</div><div class="bt"><div class="bf" style="width:87%;background:var(--teal-mid)"></div></div><div class="bv">87%↑</div></div>
+      <div class="br"><div class="bn" style="width:100px">营销/产品</div><div class="bt"><div class="bf" style="width:85%;background:var(--blue-mid)"></div></div><div class="bv">85%↑</div></div>
+      <div class="br"><div class="bn" style="width:100px">HR</div><div class="bt"><div class="bf" style="width:75%;background:var(--blue-mid)"></div></div><div class="bv">75%↑</div></div>
+      <div class="br"><div class="bn" style="width:100px">工程（代码）</div><div class="bt"><div class="bf" style="width:73%;background:var(--blue-mid)"></div></div><div class="bv">73%↑</div></div>
+      <div style="font-size:10px;color:var(--text3);margin-top:5px">使用AI的员工中报告效率提升比例（OpenAI Enterprise 2025）</div>
+    </div>
+  </div>
+
+  <div class="div"></div>
+  <div class="ml">德国具体成功案例（可验证）</div>
+
+  <div class="case">
+    <div class="cc"><div class="clog" style="background:var(--blue-bg);color:var(--blue)">BSH</div><div><div class="cn">Bosch — 工业AI质控+预测维护</div><div class="cd">制造业 · Baden-Württemberg · Cyber Valley合作</div></div></div>
+    <div class="cbody">在15家工厂部署AI驱动的质控和预测性维护。结合计算机视觉检测生产线缺陷（>20%缺陷减少），以及IoT传感器+ML模型预测设备故障时间窗口。</div>
+    <div class="cr"><div class="ck"><strong>€5亿</strong>效率提升（15家工厂）</div><div class="ck"><strong>>20%</strong>装配线缺陷减少</div><div class="ck"><strong>官方报告</strong>数据来源</div></div>
+  </div>
+
+  <div class="case">
+    <div class="cc"><div class="clog" style="background:var(--teal-bg);color:var(--teal)">DB</div><div><div class="cn">Deutsche Bahn × KONUX — 铁路基础设施AI</div><div class="cd">交通/物流 · Munich初创与国企合作</div></div></div>
+    <div class="cbody">IoT传感器监控1300+铁路道岔，AI模型分析应力数据预测最优维护时间窗口，将被动维修转为主动预防性维护，同时提升准点率。</div>
+    <div class="cr"><div class="ck"><strong>25%↓</strong>相关故障成本</div><div class="ck"><strong>1300+</strong>道岔覆盖</div><div class="ck"><strong>准点率↑</strong>可量化</div></div>
+  </div>
+
+  <div class="case">
+    <div class="cc"><div class="clog" style="background:var(--purple-bg);color:var(--purple)">TK</div><div><div class="cn">ThyssenKrupp — 重工业预测维护</div><div class="cd">钢铁/重工 · 工业AI早期采用者</div></div></div>
+    <div class="cbody">在大型工业设备上部署传感器网络和机器学习模型，实时监控设备状态，提前识别潜在故障信号，规划最优维护窗口。</div>
+    <div class="cr"><div class="ck"><strong>€4500万</strong>年度成本节约</div></div>
+  </div>
+
+  <div class="case">
+    <div class="cc"><div class="clog" style="background:var(--coral-bg);color:var(--coral)">SM</div><div><div class="cn">Siemens — GenAI技术文档 + 预测维护平台</div><div class="cd">工业/科技 · 内部+外部双线AI部署</div></div></div>
+    <div class="cbody">内部：GenAI应用于技术文档生成与更新，结合RAG（检索增强生成）确保输出可审计、可追溯，符合EU AI Act合规要求。外部：MindSphere IoT平台提供设备预测维护服务。已识别300+个制造域GenAI用例，2024年初70+进入价值验证阶段。</div>
+    <div class="cr"><div class="ck"><strong>50%↑</strong>文档处理速度</div><div class="ck"><strong>20%↓</strong>维护成本（试点厂）</div><div class="ck"><strong>300+</strong>用例已识别</div></div>
+  </div>
+
+  <div class="case">
+    <div class="cc"><div class="clog" style="background:var(--blue-bg);color:var(--blue)">SAP</div><div><div class="cn">SAP — 财务流程自动化 + Joule Copilot</div><div class="cd">企业软件 · 德国本土最重要AI平台方</div></div></div>
+    <div class="cbody">内部：发票处理流程自动化。外部：通过S/4HANA嵌入GenAI完成财务关账、采购和供应链计划工作流自动化；Joule Copilot部署至SuccessFactors HR模块。2025年已有200+个AI用例嵌入SAP生态，计划2025年底达400+。</div>
+    <div class="cr"><div class="ck"><strong>70%↓</strong>手工处理工作量</div><div class="ck"><strong>200+</strong>AI用例已嵌入</div></div>
+  </div>
+</div>
+
+<!-- S4 成败归因 -->
+<div id="s4" class="sec">
+  <div class="sh">
+    <div class="sn">模块四</div>
+    <div class="st">成败归因：为什么成，为什么败</div>
+    <div class="sd">失败不是随机的，它集中在几个可预测的模式。成功也有可识别的共同特征。两者都与模型质量关系不大，与组织能力关系极大。</div>
+  </div>
+
+  <div class="ml">量化全景</div>
+  <div class="g4" style="margin-bottom:20px">
+    <div class="met"><div class="mv">80%+</div><div class="ml2">AI项目未能进入有意义的生产部署（是同等IT项目失败率的2倍）</div><div class="ms">RAND Corp 2024</div></div>
+    <div class="met"><div class="mv">42%</div><div class="ml2">企业放弃当年多数AI项目（2024年仅17%）</div><div class="ms">S&P Global 2025</div></div>
+    <div class="met"><div class="mv">~5%</div><div class="ml2">AI试点项目实现快速营收提升</div><div class="ms">MIT NANDA 2025</div></div>
+    <div class="met"><div class="mv">67%</div><div class="ml2">购买专业供应商方案的成功率（vs 自建33%）</div><div class="ms">MIT NANDA 2025</div></div>
+  </div>
+
+  <div class="div"></div>
+  <div class="ml">五种核心失败模式</div>
+  <div class="card" style="margin-bottom:16px">
+    <div class="fi">
+      <div class="fn">01</div>
+      <div class="fc">
+        <div class="ft">把POC当终点，而不是起点</div>
+        <div class="fb">这是最普遍的失败。近三分之二的组织尚未开始企业层面规模化。卡点在于：从试验到生产需要数据质量、流程重设计、组织变革同步发生——多数团队只做了技术部分，认为"跑通了Demo"等于"项目成功"。（McKinsey 2025）</div>
+        <div style="margin-top:5px"><span class="pill pa">组织层失败</span></div>
+      </div>
+    </div>
+    <div class="fi">
+      <div class="fn">02</div>
+      <div class="fc">
+        <div class="ft">AI叠加在坏流程上</div>
+        <div class="fb">失败来自工作流集成不良和组织激励错位，不是模型质量。一个混乱的客服流程，加了AI之后变成"更快速的混乱"。只有21%的GenAI使用者做到了根本性工作流重设计，而这恰恰是与EBIT影响相关性最高的单一变量。（MIT Enterprise AI Playbook; McKinsey）</div>
+        <div style="margin-top:5px"><span class="pill pa">流程层失败</span></div>
+      </div>
+    </div>
+    <div class="fi">
+      <div class="fn">03</div>
+      <div class="fc">
+        <div class="ft">数据地基不稳</div>
+        <div class="fb">62%的AI领导者将数据质量列为最大障碍；74%的企业在数据治理和可访问性上难以规模化AI价值。"AI-ready data"的缺失意味着：模型推理的输入本身不可信，输出自然无法用于决策。（Deloitte/IBM/BCG综合）</div>
+        <div style="margin-top:5px"><span class="pill pr">基础设施失败</span></div>
+      </div>
+    </div>
+    <div class="fi">
+      <div class="fn">04</div>
+      <div class="fc">
+        <div class="ft">高估AI自主性，低估人工介入设计</div>
+        <div class="fb">LLM的不确定性和幻觉问题，使得完全无人监督的高风险场景几乎都会失败。Gartner明确指出："你无法自动化一个你不信任的东西。"AI Agent在2026年的幻灭期正在重演这一逻辑——技术是真实的，组织准备度不足。</div>
+        <div style="margin-top:5px"><span class="pill pr">设计层失败</span></div>
+      </div>
+    </div>
+    <div class="fi" style="border-bottom:none">
+      <div class="fn">05</div>
+      <div class="fc">
+        <div class="ft">买了工具，没有改变人</div>
+        <div class="fb">Deloitte 2026：员工获得AI工具访问权限提升50%，但有访问权的员工中，不到60%将AI纳入日常工作流。工具部署了，行为没有变，ROI无从实现。BCG的Frontline调查也发现工人面临"硅天花板"（Silicon Ceiling）——只有约一半员工在常规使用AI工具。</div>
+        <div style="margin-top:5px"><span class="pill pa">人员层失败</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="div"></div>
+  <div class="ml">成功项目的共同特征（Stanford HAI 51案例研究 · 2026）</div>
+  <div style="margin-bottom:16px">
+    <div class="si"><div class="si-ic">①</div><div><div class="si-t">先做流程文档化，再引入AI</div><div class="si-b">"所有辛苦工作都在流程文档和数据架构里。"成功者把流程整理视为前置条件，而不是同步任务。他们在清楚地知道"现有流程如何运转"之前，不引入AI。</div></div></div>
+    <div class="si"><div class="si-ic">②</div><div><div class="si-t">设计清晰的人工介入机制（Human-in-the-loop）</div><div class="si-b">65%的AI高绩效者定义了明确的人工验证流程（其他企业仅23%）。"升级模型"——AI处理90-95%，边界案例交人工——是成功率最高的单一设计模式，生产率中位提升达71%。</div></div></div>
+    <div class="si"><div class="si-ic">③</div><div><div class="si-t">设定1-2年时间表，而不是"快速移动"</div><div class="si-b">成功者更倾向于设定1-2年从试点到规模化的时间表，并理解AI的"生产力J曲线"：每1美元技术投入背后，往往需要高达10美元的流程重设计和组织培训投入，初期会压低生产力。</div></div></div>
+    <div class="si"><div class="si-ic">④</div><div><div class="si-t">买而不是建（尤其对中型企业）</div><div class="si-b">MIT NANDA：购买专业供应商方案成功率约67%，内部自建仅约33%。对Mittelstand而言，没有内部AI工程能力是弱点，但也是倒逼选择成熟产品方案的理由。</div></div></div>
+    <div class="si"><div class="si-ic">⑤</div><div><div class="si-t">效率目标延伸至增长/创新目标</div><div class="si-b">80%的企业把效率设为AI目标，但AI高绩效者在效率之外还设定了增长或创新目标。只追求效率的公司往往停在效率层面，而最终转化为EBIT影响的是那些用AI重塑产品或商业模式的公司。（McKinsey Nov 2025）</div></div></div>
+  </div>
+
+  <div class="div"></div>
+  <div class="ml">天然成功率高的项目类型：四个判断条件</div>
+  <div class="g2">
+    <div class="card"><div class="ct">① 任务边界清晰可定义</div><div class="cb">有明确的输入输出定义，不依赖模糊的"判断力"。例：发票字段提取（清晰）vs 分析市场情绪（模糊）。</div></div>
+    <div class="card"><div class="ct">② 输出错误可恢复，非不可逆</div><div class="cb">AI出错的代价可以被承受。例：工单误分类可人工纠正（低风险）vs 自动执行的财务转账（高风险）。</div></div>
+    <div class="card"><div class="ct">③ 已有大量结构化历史数据</div><div class="cb">模型有充分的训练/Fine-tuning/RAG素材。例：十年的质检图片数据（丰富）vs 零散的非结构化会议记录（稀缺）。</div></div>
+    <div class="card"><div class="ct">④ 不需要人改变根本工作习惯</div><div class="cb">AI嵌入现有流程，而非要求用户学习全新工作方式。例：IDE内的代码补全（低摩擦）vs 要求销售团队切换AI原生CRM（高摩擦）。</div></div>
+  </div>
+</div>
+
+<!-- S5 当前情绪 -->
+<div id="s5" class="sec">
+  <div class="sh">
+    <div class="sn">模块五</div>
+    <div class="st">当前情绪与市场现状</div>
+    <div class="sd">幻灭期已经来临，但这不是技术失败，是期望管理失败。同时，真正的分化正在加速——领先者与落后者之间的差距不是在收窄，而是在扩大。</div>
+  </div>
+
+  <div class="ml">Gartner Hype Cycle定位（2025-2026）</div>
+  <div class="g2" style="margin-bottom:18px">
+    <div class="card" style="border-top:3px solid var(--red-mid)">
+      <div class="ct" style="color:var(--red)">GenAI → 幻灭之谷（已进入）</div>
+      <div class="cb">Gartner 2025年明确将GenAI放置在幻灭之谷。原因不是技术失败，而是"被错误定位为工程系统的替代品，而实际上它是界面层"。幻觉/不可靠输出+期望落差=幻灭。<br><br>2024年平均企业GenAI投入190万美元，但不到30%的CEO对ROI满意。（Gartner, 2025）</div>
+    </div>
+    <div class="card" style="border-top:3px solid var(--amber-mid)">
+      <div class="ct" style="color:var(--amber)">AI Agent → 期望峰值（即将进入幻灭）</div>
+      <div class="cb">Agent被Gartner置于"期望峰值"，即将重走GenAI的路。技术是真实的，但"你无法自动化一个你不信任的东西"。<br><br>多步骤自主执行+高风险场景+缺乏可靠性=将在2026年进入幻灭期。Gartner预测40%的早期Agentic AI项目将被取消。</div>
+    </div>
+  </div>
+
+  <div class="ml">市场情绪量化指标</div>
+  <div class="g4" style="margin-bottom:18px">
+    <div class="met"><div class="mv">83%</div><div class="ml2">AI负责人表示"重度或极度担忧"GenAI（两年前仅约10%）</div><div class="ms">Lucidworks 2025</div></div>
+    <div class="met"><div class="mv">39%</div><div class="ml2">企业报告任何程度的EBIT影响（多数<5%）</div><div class="ms">McKinsey Nov 2025</div></div>
+    <div class="met"><div class="mv">34%</div><div class="ml2">在真正重新想象业务（而非仅提效）</div><div class="ms">Deloitte 2026</div></div>
+    <div class="met"><div class="mv">66%</div><div class="ml2">报告生产力/效率提升（但营收增长只有20%已实现）</div><div class="ms">Deloitte 2026</div></div>
+  </div>
+
+  <div class="div"></div>
+  <div class="ml">德国特有的情绪叠加层</div>
+  <div class="card" style="margin-bottom:8px">
+    <div class="ct">监管焦虑：不是不想做，是不确定"做了会不会被罚"</div>
+    <div class="cb">EU AI Act边界尚未完全清晰，德国企业的典型反应是：先等等看别人怎么被罚，再参考执法案例调整策略。这种"合理谨慎"在德国文化中是正常的，但在AI速度面前变成了结构性延迟。新任总理Merz已明确表示希望"以创新友好方式执行AI Act"，政策信号有所松动。</div>
+  </div>
+  <div class="card" style="margin-bottom:16px">
+    <div class="ct">代际分裂：企业内部两条速度不匹配的线</div>
+    <div class="cb">43%的18-29岁德国人每天或每周多次使用GenAI（工作+私人），65岁以上仅8%。在企业内部：年轻员工自发使用未经批准的Shadow AI工具，管理层在讨论治理框架。两条线的速度不匹配是当前最真实的张力之一，也是变革管理需求的来源。</div>
+  </div>
+
+  <div class="hl">
+    <div class="hl-t">价值差距（Value Gap）正在加速扩大</div>
+    <div class="hl-b">领先者（future-built 5%）正在把优势复利化——成功的AI项目产生的数据和流程经验被用于下一个项目，形成正向飞轮。落后者（60%）的差距不是在收窄，而是在加速扩大。<br><br>对个人而言，这意味着：帮助企业完成"从试点到生产"这一跨越的能力，在接下来3年是最稀缺的资源。</div>
+  </div>
+
+  <div class="quote">"AI不再是竞争优势——它是基线。但用AI真正转型企业？那才是边界。"<div class="qs">— McKinsey State of AI 2025</div></div>
+</div>
+
+<!-- S6 下一阶段 -->
+<div id="s6" class="sec">
+  <div class="sh">
+    <div class="sn">模块六</div>
+    <div class="st">下一阶段趋势</div>
+    <div class="sd">三条确定性不同的趋势线。第一条已经在发生，第二条是制度性确定的，第三条是方向对但节奏有争议的。</div>
+  </div>
+
+  <div class="ml">趋势一：从"用AI"→"深化用AI"（正在发生）</div>
+  <div class="trend" style="border-left-color:var(--teal-mid);margin-bottom:18px">
+    <div class="trend-t">增长来源从"新采用者"转向"存量深化"</div>
+    <div class="trend-b">德国央行BOP-F调查：GenAI早期采用者中，GenAI占工作时长比例从2024年7.5%预计升至2026年12.6%。增长主要来自已采用企业的深化使用，新进入者初始强度低（6-7%）且逐年提升。<br><br>意味着：下一波机会在系统集成与工作流重设计，不在平台销售本身。实施能力、变革管理、数据治理咨询的需求将持续增长。</div>
+    <div class="trend-tag"><span class="pill pt">确定性高</span><span class="pill pg">Bundesbank BOP-F Q2 2025</span></div>
+  </div>
+
+  <div class="ml">趋势二：EU AI Act合规窗口（制度性，极确定）</div>
+  <div class="trend" style="border-left-color:var(--blue-mid);margin-bottom:18px">
+    <div class="trend-t">高风险系统合规需求将集中爆发，德国市场尤其明显</div>
+    <div class="trend-b">EU AI Act 2024年生效，高风险场景（HR决策辅助、金融风险评估、医疗AI、关键基础设施）的合规义务分阶段落地，2025-2026年是关键执行窗口。对德国企业意味着：<br>① 合规审计、风险分类、文档体系建设是最确定的短期需求<br>② Betriebsrat协议（KI-Betriebsvereinbarung）将成为标准动作<br>③ 有能力辅助企业完成"AI合规+工会协商"的顾问型角色需求正在成形<br>④ 法律科技、合规SaaS平台的市场窗口正在打开</div>
+    <div class="trend-tag"><span class="pill pb">确定性极高</span><span class="pill pg">EU AI Act + DLA Piper 2024</span></div>
+  </div>
+
+  <div class="ml">趋势三：Agentic AI（方向确定，节奏有争议）</div>
+  <div class="trend" style="border-left-color:var(--amber-mid);margin-bottom:18px">
+    <div class="trend-t">Agent是下一个价值来源，但组织准备度严重不足</div>
+    <div class="trend-b">McKinsey：62%企业在实验Agent，23%在至少一个功能规模化。BCG：Agent已占全球AI价值创造的17%，预计2028年达29%。<br><br>但：Gartner预测Agent将在2026年进入幻灭期；IDC预测到2030年，多达20%的Global 1000企业将因Agent治理不足而面临诉讼或重大罚款。<br><br>对德国而言：严格的数据保护要求+Betriebsrat共决权意味着Agent落地的合规成本更高，但也意味着先建好治理框架的公司将拥有结构性优势。</div>
+    <div class="trend-tag"><span class="pill pa">方向确定，节奏有争议</span><span class="pill pg">McKinsey / BCG / Gartner 2025</span></div>
+  </div>
+
+  <div class="div"></div>
+  <div class="ml">德国市场机会矩阵（下一阶段）</div>
+  <table class="ctable">
+    <thead><tr><th>机会域</th><th>具体需求</th><th>目标客户</th><th>紧迫度</th></tr></thead>
+    <tbody>
+      <tr><td>AI合规辅助</td><td>EU AI Act风险评估、系统分类、文档建设、工会协商（KI-BV起草）</td><td>大型企业+Mittelstand中涉及HR/金融/医疗AI的</td><td><span class="pill pr">现在</span></td></tr>
+      <tr><td>Pilot→Production</td><td>帮助企业完成从POC到生产化：数据治理、工作流重设计、变革管理</td><td>已有POC但卡在规模化的企业</td><td><span class="pill pr">现在</span></td></tr>
+      <tr><td>Mittelstand AI落地</td><td>快速见ROI的AI项目：文档自动化、预测维护、质检视觉识别</td><td>制造业中型企业，50-500人规模</td><td><span class="pill pa">1-2年内</span></td></tr>
+      <tr><td>SAP生态AI集成</td><td>S/4HANA + AI层集成实施、BTP上的自定义AI工作流、Joule扩展</td><td>SAP用户群（德国覆盖率极高）</td><td><span class="pill pa">1-2年内</span></td></tr>
+      <tr><td>Agent治理框架</td><td>为企业Agent部署建立审计、日志、人工介入机制、数据主权方案</td><td>率先尝试Agent的大型企业</td><td><span class="pill pb">2-3年内</span></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- S7 数据来源 -->
+<div id="s7" class="sec">
+  <div class="sh">
+    <div class="sn">附录</div>
+    <div class="st">数据来源与可信度说明</div>
+    <div class="sd">本报告整合以下数据源。★★★★★为最高可信度，标注取样方法和主要局限。</div>
+  </div>
+
+  <div class="ml">核心一手调查数据</div>
+  <div class="card" style="margin-bottom:12px">
+    <div class="src-item"><div style="width:195px;flex-shrink:0"><strong>McKinsey State of AI 2025</strong></div><div>全球1993名受访者，105个国家，按GDP加权，2025年6-7月+11月两版。覆盖采用率、Agent使用、EBIT影响。<span class="stars">★★★★★</span></div></div>
+    <div class="src-item"><div style="width:195px;flex-shrink:0"><strong>BCG Widening AI Value Gap</strong></div><div>全球1250名高管+AI决策者，9个行业25+领域，41项AI能力评估矩阵。2025年9月。<span class="stars">★★★★★</span></div></div>
+    <div class="src-item"><div style="width:195px;flex-shrink:0"><strong>Bundesbank BOP-F Q2 2025</strong></div><div>德国7000+企业代表性面板，德国最权威GenAI扩散数据，涵盖使用强度、成本和预期产出。<span class="stars">★★★★★</span></div></div>
+    <div class="src-item"><div style="width:195px;flex-shrink:0"><strong>Deloitte State of AI 2026</strong></div><div>全球3235名高管，24个国家，2025年8-9月。聚焦治理、工作力和Agent实施。<span class="stars">★★★★☆</span></div></div>
+    <div class="src-item"><div style="width:195px;flex-shrink:0"><strong>Bitkom AI调查 2025</strong></div><div>德国行业协会年度调查，企业层面AI采用率，最常被引用的德国数据来源之一。<span class="stars">★★★★☆</span></div></div>
+    <div class="src-item"><div style="width:195px;flex-shrink:0"><strong>OpenAI Enterprise Report 2025</strong></div><div>基于ChatGPT Enterprise实际使用数据（非调查），覆盖行业采用和功能效率提升。数据来自实际用户行为，但口径限于OpenAI产品用户。<span class="stars">★★★★☆</span></div></div>
+    <div class="src-item"><div style="width:195px;flex-shrink:0"><strong>Menlo Ventures GenAI Report 2025</strong></div><div>495名美国企业AI决策者，2025年11月。聚焦AI支出结构和类别分布。样本集中美国，代表性有限但细节丰富。<span class="stars">★★★☆☆</span></div></div>
+    <div class="src-item" style="border-bottom:none"><div style="width:195px;flex-shrink:0"><strong>S&P Global AI Programs Survey</strong></div><div>企业级AI项目放弃率调查，2025年。提供了失败率核心数据点，但方法论细节有限。<span class="stars">★★★☆☆</span></div></div>
+  </div>
+
+  <div class="ml">研究报告与学术来源</div>
+  <div class="card" style="margin-bottom:12px">
+    <div class="src-item"><div style="width:195px;flex-shrink:0"><strong>Stanford HAI Enterprise AI Playbook</strong></div><div>51个成功AI部署案例深度访谈，Brynjolfsson et al.，2026年3月。目前成功案例研究中质量最高的一份。<span class="stars">★★★★★</span></div></div>
+    <div class="src-item"><div style="width:195px;flex-shrink:0"><strong>RAND Corp AI Failure Analysis 2024</strong></div><div>65名数据科学家/工程师结构化访谈，AI项目失败根因分析，8月2024年。<span class="stars">★★★★★</span></div></div>
+    <div class="src-item"><div style="width:195px;flex-shrink:0"><strong>MIT NANDA Initiative 2025</strong></div><div>150次访谈+350人调查+300个公开AI部署分析，GenAI成效研究，"The GenAI Divide"。<span class="stars">★★★★☆</span></div></div>
+    <div class="src-item"><div style="width:195px;flex-shrink:0"><strong>OECD AI Review of Germany 2024</strong></div><div>OECD对德国AI策略和采用率的独立评估，政策层面最权威来源。<span class="stars">★★★★★</span></div></div>
+    <div class="src-item"><div style="width:195px;flex-shrink:0"><strong>ZEW企业AI采用数据</strong></div><div>德国经济研究院，行业层面AI采用率追踪，学术独立性高。<span class="stars">★★★★☆</span></div></div>
+    <div class="src-item"><div style="width:195px;flex-shrink:0"><strong>Gartner Hype Cycle for AI 2025</strong></div><div>技术成熟度定位，GenAI和Agent的周期定位。Gartner方法论有主观成分，但作为行业参照系有重要价值。<span class="stars">★★★★☆</span></div></div>
+    <div class="src-item"><div style="width:195px;flex-shrink:0"><strong>ifo Institute AI Adoption 2024</strong></div><div>德国制造业AI使用率，与Bundesbank数据互补，学术机构出品。<span class="stars">★★★★☆</span></div></div>
+    <div class="src-item" style="border-bottom:none"><div style="width:195px;flex-shrink:0"><strong>BCG AI at Work 2025</strong></div><div>10600+名工人调查，11个国家，员工侧AI使用和情绪。覆盖"Silicon Ceiling"现象。<span class="stars">★★★★☆</span></div></div>
+  </div>
+
+  <div class="ml">注意事项</div>
+  <div class="card">
+    <div class="cb">
+      <strong>数字差异说明：</strong>不同来源对"AI使用"的定义不同（嵌入式ML vs GenAI vs 经典ML vs AI功能），导致德国采用率从17%到41%均有出现。阅读时需关注每个数字的分母定义和调查时间。<br><br>
+      <strong>企业案例数字：</strong>Bosch、Siemens、ThyssenKrupp等成功案例的KPI数字部分来自企业自报或营销材料，尚无完整独立第三方验证。应视为"有指示性意义"而非严格基准。<br><br>
+      <strong>预测数字：</strong>市场规模预测（2030年德国AI市场320亿欧元等）波动范围大，来源方法论各异，仅供方向参考，不建议作为精确规划依据。<br><br>
+      <strong>德国数字 vs 全球数字：</strong>本报告中多数失败率数据（80%、42%等）来自全球调查，德国特定的失败率数据相对有限，使用时需注意语境差异。
+    </div>
+  </div>
+</div>
+
+</div>
+<script>
+function show(id,btn){
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
